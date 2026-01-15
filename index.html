@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Memindahkan kopi dan teh</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .container {
+            display: flex;
+            gap: 10px;
+            box-sizing: border-box;
+            padding: 0;
+        }
+        .kopi {
+            width: 100%;
+            max-width: 100px;
+            height: 150px;
+            background-color: rgb(58, 14, 0);
+            border: 1px solid black;
+        }
+        .teh {
+            width: 100%;
+            max-width: 100px;
+            height: 150px;
+            background-color: rgb(133, 247, 98);
+            border: 1px solid black;
+        }
+        .gelas-kosong {
+            width: 100%;
+            max-width: 100px;
+            height: 150px;
+            border: 1px solid black;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="kopi"></div>
+        <div class="teh"></div>
+        <div class="gelas-kosong"></div>
+    </div>
+
+    <script>
+            // const toggler = document.querySelector(".input>button")
+
+            // const input = document.querySelector(".input>input")
+            // toggler.addEventListener("click", ()=>{
+            //     const attrType = input.getAttribute("type")
+            //     if(attrType === "password") {
+            //         input.setAttribute("type", "text")
+            //     } else {
+            //         input.setAttribute("type", "password")
+            //     }
+            // })
+            for (let i = 1; i <= 3; i++) {
+                const cup = document.querySelector(`div div:nth-child(${i})`)
+                console.log(cup)
+    
+                const whichCup = cup.getAttribute("class")
+                console.log(whichCup)
+    
+                if (whichCup !== "kosong") {
+                    cup.addEventListener("click", ()=> {
+                        cup.removeAttribute("class")
+                        cup.setAttribute("class", "gelas-kosong")
+                    })
+
+                }
+            }
+    </script>
+</body>
+</html>
