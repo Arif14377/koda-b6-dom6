@@ -25,7 +25,7 @@
             background-color: rgb(133, 247, 98);
             border: 1px solid black;
         }
-        .gelas-kosong {
+        .kosong {
             width: 100%;
             max-width: 100px;
             height: 150px;
@@ -36,38 +36,33 @@
 </head>
 <body>
     <div class="container">
-        <div class="kopi"></div>
-        <div class="teh"></div>
-        <div class="gelas-kosong"></div>
+        <div id="1" class="kopi gelas"></div>
+        <div id="2" class="teh gelas"></div>
+        <div id="3" class="kosong gelas"></div>
     </div>
 
     <script>
-            // const toggler = document.querySelector(".input>button")
+        const gelas = document.querySelectorAll(".gelas")
+        let water = ""
 
-            // const input = document.querySelector(".input>input")
-            // toggler.addEventListener("click", ()=>{
-            //     const attrType = input.getAttribute("type")
-            //     if(attrType === "password") {
-            //         input.setAttribute("type", "text")
-            //     } else {
-            //         input.setAttribute("type", "password")
-            //     }
-            // })
-            for (let i = 1; i <= 3; i++) {
-                const cup = document.querySelector(`div div:nth-child(${i})`)
-                console.log(cup)
-    
-                const whichCup = cup.getAttribute("class")
-                console.log(whichCup)
-    
-                if (whichCup !== "kosong") {
-                    cup.addEventListener("click", ()=> {
-                        cup.removeAttribute("class")
-                        cup.setAttribute("class", "gelas-kosong")
-                    })
-
+        for (let i = 0; i < gelas.length; i++) {
+            gelas[i].addEventListener("click", function(){
+                // water = gelas[i].getAttribute("class")
+                if (water === "") {
+                    if (gelas[i].getAttribute("class") !== "kosong gelas") {
+                        water = gelas[i].getAttribute("class")
+                        gelas[i].classList.remove
+                        gelas[i].setAttribute("class", "kosong gelas")
+                    }
+                } else {
+                    if (gelas[i].getAttribute("class") === "kosong gelas") {
+                        gelas[i].classList.remove
+                        gelas[i].setAttribute("class", `${water}`)
+                        water = ""
+                    }
                 }
-            }
+            })
+        }
     </script>
 </body>
 </html>
